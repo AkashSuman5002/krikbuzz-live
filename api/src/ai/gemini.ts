@@ -7,8 +7,11 @@ let client: GoogleGenAI | null = null;
 /** The Gemini API rejects an explicit deadline shorter than 10s. */
 const MIN_DEADLINE_MS = 10_000;
 const CACHE_MAX_ENTRIES = 200;
+const MAX_TRANSIENT_ATTEMPTS = 3;
+const RETRY_DELAYS_MS = [250, 750];
 
 const cache = new Map<string, { value: unknown; expires: number }>();
+const inflight = new Map<string, Promise<unknown>>();
 
 export function aiEnabled(): boolean {
   return Boolean(config.geminiApiKey);
@@ -87,6 +90,36 @@ function logFailure(kind: string, error: unknown): void {
   console.warn(`[gemini] ${kind} failed:`, message.slice(0, 300));
 }
 
+export function isTransientGeminiError(error: unknown): boolean {
+  const message = (error as Error)?.message ?? String(error);
+  return /\b(429|500|502|503|504)\b|RESOURCE_EXHAUSTED|UNAVAILABLE|deadline exceeded|timed out|aborted/i.test(message);
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function withTransientRetries<T>(operation: () => Promise<T>): Promise<T> {
+  let attempt = 0;
+  while (true) {
+    try {
+      return await operation();
+    } catch (error) {
+      if (!isTransientGeminiError(error) || attempt >= MAX_TRANSIENT_ATTEMPTS - 1) throw error;
+      await sleep(RETRY_DELAYS_MS[attempt] ?? RETRY_DELAYS_MS.at(-1) ?? 750);
+      attempt += 1;
+    }
+  }
+}
+
+async function dedupe<T>(key: string, operation: () => Promise<T>): Promise<T> {
+  const existing = inflight.get(key) as Promise<T> | undefined;
+  if (existing) return existing;
+  const pending = operation().finally(() => inflight.delete(key));
+  inflight.set(key, pending);
+  return pending;
+}
+
 export async function generateText(input: {
   prompt: string;
   systemInstruction: string;
@@ -104,30 +137,36 @@ export async function generateText(input: {
 
   if (!(await reserve(input.queueWaitMs))) return null;
 
-  const timeoutMs = effectiveTimeout(input.timeoutMs);
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const response = await ai.models.generateContent({
-      model: config.geminiModel,
-      contents: input.prompt,
-      config: {
-        systemInstruction: input.systemInstruction,
-        temperature: input.temperature ?? 0.6,
-        maxOutputTokens: input.maxOutputTokens ?? 220,
-        abortSignal: controller.signal,
-        httpOptions: { timeout: timeoutMs },
-      },
-    });
-    const text = extractText(response);
-    if (text) cacheSet(key, text);
-    return text;
-  } catch (error) {
-    logFailure('text generation', error);
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
+  return dedupe(key, async () => {
+    const timeoutMs = effectiveTimeout(input.timeoutMs);
+    try {
+      return await withTransientRetries(async () => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const response = await ai.models.generateContent({
+            model: config.geminiModel,
+            contents: input.prompt,
+            config: {
+              systemInstruction: input.systemInstruction,
+              temperature: input.temperature ?? 0.6,
+              maxOutputTokens: input.maxOutputTokens ?? 220,
+              abortSignal: controller.signal,
+              httpOptions: { timeout: timeoutMs },
+            },
+          });
+          const text = extractText(response);
+          if (text) cacheSet(key, text);
+          return text;
+        } finally {
+          clearTimeout(timer);
+        }
+      });
+    } catch (error) {
+      logFailure('text generation', error);
+      return null;
+    }
+  });
 }
 
 export async function generateJson<T>(input: {
@@ -146,32 +185,38 @@ export async function generateJson<T>(input: {
 
   if (!(await reserve(input.queueWaitMs))) return null;
 
-  const timeoutMs = effectiveTimeout(input.timeoutMs);
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const response = await ai.models.generateContent({
-      model: config.geminiModel,
-      contents: input.prompt,
-      config: {
-        systemInstruction: input.systemInstruction,
-        temperature: input.temperature ?? 0.2,
-        responseMimeType: 'application/json',
-        maxOutputTokens: 600,
-        abortSignal: controller.signal,
-        httpOptions: { timeout: timeoutMs },
-      },
-    });
-    const text = extractText(response);
-    if (!text) return null;
-    const cleaned = text.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
-    const parsed = JSON.parse(cleaned) as T;
-    cacheSet(key, parsed);
-    return parsed;
-  } catch (error) {
-    logFailure('JSON generation', error);
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
+  return dedupe(key, async () => {
+    const timeoutMs = effectiveTimeout(input.timeoutMs);
+    try {
+      return await withTransientRetries(async () => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const response = await ai.models.generateContent({
+            model: config.geminiModel,
+            contents: input.prompt,
+            config: {
+              systemInstruction: input.systemInstruction,
+              temperature: input.temperature ?? 0.2,
+              responseMimeType: 'application/json',
+              maxOutputTokens: 600,
+              abortSignal: controller.signal,
+              httpOptions: { timeout: timeoutMs },
+            },
+          });
+          const text = extractText(response);
+          if (!text) return null;
+          const cleaned = text.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+          const parsed = JSON.parse(cleaned) as T;
+          cacheSet(key, parsed);
+          return parsed;
+        } finally {
+          clearTimeout(timer);
+        }
+      });
+    } catch (error) {
+      logFailure('JSON generation', error);
+      return null;
+    }
+  });
 }

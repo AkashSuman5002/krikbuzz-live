@@ -70,7 +70,7 @@ export function MatchCentre({ matchId }: { matchId: string }) {
   const isAdmin = auth.user?.role === 'admin';
   const latest = m.balls[m.balls.length - 1];
   const title = useMemo(
-    () => (match ? match.name.replace(/,/g, ' · ').toUpperCase() : matchId === 'demo' ? 'DEMO MATCH' : 'MATCH CENTRE'),
+    () => (match ? match.name.replace(/,/g, ' · ') : matchId === 'demo' ? 'Demo match' : 'Match centre'),
     [match, matchId],
   );
 
@@ -81,7 +81,7 @@ export function MatchCentre({ matchId }: { matchId: string }) {
       {/* Match header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-muted">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[11px] text-muted">
             <Link href="/" className="hover:text-ink">Matches</Link>
             <ChevronRight className="h-3 w-3" />
             <span className="text-ink/70">Match centre</span>

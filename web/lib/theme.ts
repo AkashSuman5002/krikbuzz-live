@@ -9,8 +9,8 @@ export interface ThemeMeta {
 }
 
 export const THEMES: ThemeMeta[] = [
-  { id: 'midnight', label: 'Midnight Stadium', hint: 'Default night look', swatch: ['#090A10', '#10E88A', '#F59E0B'] },
-  { id: 'cricbuzz-light', label: 'Daylight Classic', hint: 'Cricbuzz-style light', swatch: ['#F8FAFC', '#009270', '#CA8A04'] },
+  { id: 'midnight', label: 'Navy Stadium', hint: 'Premium dark look', swatch: ['#0B1220', '#2563EB', '#F97316'] },
+  { id: 'cricbuzz-light', label: 'Clean Daylight', hint: 'Crisp blue light', swatch: ['#F8FAFC', '#2563EB', '#F97316'] },
   { id: 'broadcast-gold', label: 'Broadcast Neon', hint: 'IPL final night', swatch: ['#060B19', '#38BDF8', '#FBBF24'] },
   { id: 'pitch-emerald', label: 'Pitch Emerald', hint: 'Turf dark', swatch: ['#06130E', '#34D399', '#FACC15'] },
 ];

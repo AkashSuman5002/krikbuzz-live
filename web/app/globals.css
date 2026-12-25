@@ -7,25 +7,24 @@
    (bg-turf/15, border-white/10) work with every theme. */
 :root,
 [data-theme='midnight'] {
-  --obsidian: 7 10 16;
-  --surface: 14 18 28;
-  --elevated: 18 23 35;
-  --turf: 196 255 62;
-  --gold: 255 190 61;
-  --crimson: 255 92 92;
-  --ink: 246 248 240;
-  --muted: 149 158 174;
+  --obsidian: 11 18 32;
+  --surface: 18 29 48;
+  --elevated: 25 38 61;
+  --turf: 37 99 235;
+  --gold: 249 115 22;
+  --crimson: 220 38 38;
+  --ink: 248 250 252;
+  --muted: 148 163 184;
   --line: 255 255 255;
-  --page-glow: radial-gradient(720px 420px at 78% -12%, rgba(196, 255, 62, 0.07), transparent 62%),
-    radial-gradient(620px 420px at 10% 28%, rgba(89, 117, 255, 0.045), transparent 60%);
+  --page-glow: linear-gradient(145deg, rgba(37, 99, 235, 0.035), transparent 38%);
 }
 
 [data-theme='cricbuzz-light'] {
   --obsidian: 248 250 252;
   --surface: 255 255 255;
   --elevated: 241 245 249;
-  --turf: 0 146 112;
-  --gold: 202 138 4;
+  --turf: 37 99 235;
+  --gold: 249 115 22;
   --crimson: 220 38 38;
   --ink: 15 23 42;
   --muted: 100 116 139;
@@ -234,4 +233,41 @@ body::before {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* Premium sports-dashboard surface system */
+.glass {
+  background-image: none;
+  border-radius: 16px;
+  border-color: rgb(var(--line) / 0.09);
+  box-shadow: 0 10px 30px -24px rgba(15, 23, 42, 0.55), inset 0 1px 0 rgb(var(--line) / 0.03);
+}
+
+.glass-edge::before {
+  display: none;
+}
+
+.btn-primary {
+  background-image: none;
+  box-shadow: 0 8px 18px -12px rgb(var(--turf) / 0.75);
+}
+
+.premium-hero {
+  border-radius: 18px;
+  background-image: linear-gradient(135deg, rgb(var(--elevated) / 0.55), rgb(var(--surface) / 1));
+  border-left: 3px solid rgb(var(--turf) / 0.55);
+}
+
+.premium-hero > div.pointer-events-none {
+  display: none;
+}
+
+body::before {
+  display: none;
+}
+
+[data-theme='cricbuzz-light'] .glass,
+[data-theme='cricbuzz-light'] .premium-hero {
+  border-color: rgb(var(--line) / 0.1);
+  box-shadow: 0 12px 32px -26px rgba(15, 23, 42, 0.28);
 }

@@ -30,19 +30,10 @@ export function MatchTile({ match, featured = false }: { match: MatchCard; featu
   return (
     <Link
       href={`/match/${match.id}`}
-      className={`glass group relative flex flex-col overflow-hidden p-4 transition duration-300 hover:-translate-y-1 hover:border-turf/30 ${
-        featured ? 'ring-1 ring-turf/20' : ''
+      className={`glass group relative flex flex-col overflow-hidden p-4 transition duration-200 hover:border-turf/30 ${
+        featured ? 'border-turf/20' : ''
       }`}
     >
-      {/* Light sweep on hover + top accent */}
-      <span
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-turf/50 to-transparent opacity-0 transition group-hover:opacity-100"
-        aria-hidden="true"
-      />
-      <span
-        className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/[0.06] to-transparent opacity-0 transition duration-700 group-hover:left-[110%] group-hover:opacity-100"
-        aria-hidden="true"
-      />
       <div className="flex items-center justify-between gap-2">
         <span className="flex min-w-0 items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted">
           {match.source === 'simulator' ? <Bot className="h-3 w-3 shrink-0" /> : <Radio className="h-3 w-3 shrink-0" />}

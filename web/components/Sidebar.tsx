@@ -95,7 +95,7 @@ export function Sidebar({ collapsed, onToggle, user, liveCount, onSignIn, onLogo
             <span className="block truncate text-sm font-black tracking-tight">
               KRIK<span className="text-turf">BUZZ</span>
             </span>
-            <span className="mt-0.5 block truncate text-[10px] font-medium text-muted">Broadcast match centre</span>
+            <span className="mt-0.5 block truncate text-[10px] font-medium text-muted">Cricket match centre</span>
           </span>
         )}
       </Link>

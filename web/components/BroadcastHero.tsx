@@ -54,21 +54,9 @@ export function BroadcastHero({
 
   return (
     <section
-      className="glass glass-edge relative isolate overflow-hidden rounded-[24px] px-4 py-5 sm:px-6 sm:py-6"
+      className="premium-hero glass relative isolate overflow-hidden px-4 py-5 sm:px-6 sm:py-6"
       aria-labelledby="hero-title"
     >
-      {/* Aurora floodlights */}
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <div className="absolute -left-28 -top-40 h-[26rem] w-[26rem] animate-aurora rounded-full bg-turf/25 blur-[110px]" />
-        <div className="absolute -right-24 -top-28 h-80 w-80 animate-aurora rounded-full bg-gold/15 blur-[100px] [animation-delay:-6s]" />
-        <div className="absolute bottom-[-8rem] left-1/3 h-72 w-72 rounded-full bg-crimson/10 blur-[90px]" />
-        <div
-          className="absolute inset-0 opacity-[0.05] [mask-image:radial-gradient(circle_at_30%_20%,#000,transparent_75%)]"
-          style={{ backgroundImage: 'linear-gradient(rgb(255 255 255 / 0.6) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.6) 1px, transparent 1px)', backgroundSize: '46px 46px' }}
-        />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-obsidian/70 to-transparent" />
-      </div>
-
       {/* Broadcast top line */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="chip border border-crimson/30 bg-crimson/10 pl-2 pr-3 text-crimson">
@@ -76,20 +64,20 @@ export function BroadcastHero({
             <span className="absolute inset-0 animate-ping rounded-full bg-crimson/70" />
             <span className="relative h-2 w-2 rounded-full bg-crimson" />
           </span>
-          <span className="font-bold tracking-[0.14em]">LIVE BROADCAST</span>
+          <span className="font-bold tracking-[0.14em]">LIVE MATCH</span>
           <span className="text-crimson/40">/</span>
           <span className="max-w-[46vw] truncate font-medium text-crimson/85 sm:max-w-none">{match?.venue ?? 'Wankhede Stadium, Mumbai'}</span>
         </span>
         <span className="kicker hidden sm:block">
-          {match?.format ?? 'T20'} · Demo broadcast · AI commentary
+          {match?.format ?? 'T20'} · Ball-by-ball · Live data
         </span>
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-stretch lg:gap-6">
         {/* Left: title + scoreline */}
         <div className="min-w-0">
-          <p className="kicker flex items-center gap-1.5 text-turf">
-            <Sparkles className="h-3 w-3" /> Match of the day
+          <p className="flex items-center gap-1.5 text-[11px] font-semibold text-turf">
+            <Sparkles className="h-3 w-3" /> Live fixture
           </p>
           <h1
             id="hero-title"
@@ -114,11 +102,11 @@ export function BroadcastHero({
                   key={team.name}
                   className={`relative flex items-center gap-3 overflow-hidden rounded-2xl border px-3.5 py-3 transition ${
                     batting
-                      ? 'border-turf/25 bg-gradient-to-r from-turf/[0.12] via-turf/[0.04] to-transparent shadow-[inset_0_1px_0_rgb(255_255_255_/_0.06)]'
-                      : 'border-white/[0.07] bg-white/[0.02]'
+                      ? 'border-turf/30 bg-turf/[0.08]'
+                      : 'border-white/[0.07] bg-white/[0.025]'
                   }`}
                 >
-                  {batting && <span className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-turf shadow-glow" aria-hidden="true" />}
+                  {batting && <span className="absolute inset-y-2 left-0 w-1 rounded-r bg-turf" aria-hidden="true" />}
                   <TeamFlag code={team.code} name={team.name} size={34} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-bold tracking-tight">{team.name}</p>

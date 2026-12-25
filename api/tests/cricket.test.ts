@@ -12,6 +12,7 @@ import {
 } from '../src/cricket/engine';
 import { buildFactSheet } from '../src/services/facts';
 import { REFUSAL, deterministicAnswer, isGrounded, isOutOfScope } from '../src/services/ask';
+import { isTransientGeminiError } from '../src/ai/gemini';
 import { BallRow } from '../src/store/types';
 
 function apply(state: ReturnType<typeof createDemoMatchState>, inputs: DeliveryInput[]) {
@@ -178,6 +179,15 @@ describe('cricket math', () => {
     expect(currentOver(base.innings)).toBe(0);
     const { state } = apply(base, Array.from({ length: 6 }, () => dot));
     expect(currentOver(state.innings)).toBe(1);
+  });
+});
+
+describe('Gemini resilience', () => {
+  it('recognizes transient API, quota and timeout failures', () => {
+    expect(isTransientGeminiError(new Error('503 UNAVAILABLE'))).toBe(true);
+    expect(isTransientGeminiError(new Error('429 RESOURCE_EXHAUSTED'))).toBe(true);
+    expect(isTransientGeminiError(new Error('deadline exceeded'))).toBe(true);
+    expect(isTransientGeminiError(new Error('invalid API key'))).toBe(false);
   });
 });
 

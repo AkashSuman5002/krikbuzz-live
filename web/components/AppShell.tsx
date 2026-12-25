@@ -210,8 +210,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </AnimatePresence>
 
       <div className={`min-h-dvh transition-[padding] duration-200 ${collapsed ? 'lg:pl-[72px]' : 'lg:pl-64'}`}>
-        <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/92 backdrop-blur-2xl">
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-turf/25 to-transparent" aria-hidden="true" />
+        <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/96 backdrop-blur-xl">
           <div className="flex h-14 items-center gap-2 px-3 sm:px-4">
             <button
               type="button"
