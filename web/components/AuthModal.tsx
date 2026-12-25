@@ -45,12 +45,6 @@ export function AuthModal({ open, onClose, onLogin, onSignup, onToast }: Props) 
     }
   }
 
-  function fillAdmin() {
-    setMode('login');
-    setEmail('admin@krikbuzz.live');
-    setPassword('Admin@123');
-  }
-
   return (
     <AnimatePresence>
       {open && (
@@ -148,10 +142,6 @@ export function AuthModal({ open, onClose, onLogin, onSignup, onToast }: Props) 
                 {busy ? 'Please wait…' : mode === 'login' ? 'Log in' : 'Create fan account'}
               </button>
             </form>
-
-            <button type="button" onClick={fillAdmin} className="btn-ghost mt-3 w-full py-2 text-xs">
-              Use judge demo admin: admin@krikbuzz.live
-            </button>
           </motion.div>
         </div>
       )}

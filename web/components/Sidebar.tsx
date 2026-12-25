@@ -87,7 +87,7 @@ export function Sidebar({ collapsed, onToggle, user, liveCount, onSignIn, onLogo
         className={`flex h-14 items-center gap-2 border-b border-white/[0.07] px-4 ${collapsed ? 'justify-center px-0' : ''}`}
       >
         <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-turf text-sm font-black text-obsidian">
-          K
+          C
           <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-gold ring-2 ring-surface" aria-hidden="true" />
         </span>
         {!collapsed && (

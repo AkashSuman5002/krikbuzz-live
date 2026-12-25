@@ -78,7 +78,7 @@ export function AuthShell({
       <section className="mx-auto w-full min-w-0 max-w-md lg:max-w-none">
         <div className="glass glass-edge rounded-[24px] p-5 sm:p-7">
           <Link href="/" className="mb-4 inline-flex items-center gap-2 lg:hidden">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-turf text-sm font-black text-obsidian">K</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-turf text-sm font-black text-obsidian">C</span>
             <span className="font-display text-sm font-black tracking-tight">
               KRIKBUZZ <span className="text-turf">LIVE</span>
             </span>

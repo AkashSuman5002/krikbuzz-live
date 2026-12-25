@@ -1,5 +1,5 @@
 /* Krikbuzz Live service worker: app-shell cache + native wicket notifications. */
-const CACHE = 'krikbuzz-shell-v5';
+const CACHE = 'krikbuzz-shell-v6';
 const SHELL = ['/', '/manifest.json', '/icon.svg', '/icon-maskable.svg'];
 
 self.addEventListener('install', (event) => {

@@ -112,16 +112,6 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <button
-          type="button"
-          onClick={() => {
-            setEmail('admin@krikbuzz.live');
-            setPassword('Admin@123');
-          }}
-          className="btn-ghost mt-3 w-full py-2 text-xs"
-        >
-          Use demo admin: admin@krikbuzz.live
-        </button>
     </AuthShell>
   );
 }

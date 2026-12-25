@@ -45,7 +45,7 @@ export function SiteFooter() {
           <div>
             <Link href="/" className="inline-flex items-center gap-2">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-turf text-sm font-black text-obsidian">
-                K
+                C
               </span>
               <span className="font-display text-base font-black tracking-tight">
                 KRIK<span className="text-turf">BUZZ</span>

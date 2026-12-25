@@ -223,7 +223,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </button>
 
             <Link href="/" className="flex items-center gap-2 lg:hidden">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-turf text-sm font-black text-obsidian">K</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-turf text-sm font-black text-obsidian">C</span>
               <span className="hidden font-display text-sm font-black tracking-tight sm:block">KRIK<span className="text-turf">BUZZ</span></span>
             </Link>
 

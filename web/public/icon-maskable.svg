@@ -3,4 +3,5 @@
   <circle cx="256" cy="256" r="120" fill="#00E676"/>
   <circle cx="256" cy="256" r="70" fill="#090D16"/>
   <path d="M212 150c50 40 50 172 0 212M300 150c-50 40-50 172 0 212" fill="none" stroke="#FFB300" stroke-width="12" stroke-linecap="round"/>
+  <text x="256" y="294" font-family="Arial, sans-serif" font-size="116" font-weight="800" fill="#E7EEF8" text-anchor="middle">C</text>
 </svg>
